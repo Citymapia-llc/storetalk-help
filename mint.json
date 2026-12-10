@@ -126,7 +126,8 @@
           "pages": [
             "apps/e-commerce",
             "apps/e-commerce-pick-pack",
-            "apps/e-commerce-delivery-pickup"
+            "apps/e-commerce-delivery-pickup",
+            "apps/e-commerce-own-domain"
           ]
         },
         {

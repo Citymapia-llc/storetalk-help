@@ -1,0 +1,107 @@
+---
+title: "Use your own domain"
+description: "Show your shop on a domain you own, like shop.yourbrand.com, in WhatsApp links and in the customer's browser"
+---
+
+By default your shop opens at a StoreTalk address. With **Own domain** you can connect a domain you already own — for example `shop.yourbrand.com` — so customers see your brand in the WhatsApp "Open this link?" prompt, in the browser address bar and on their order page.
+
+<Note>
+  Own domain is switched on per store by the StoreTalk team. If you don't see a **Store domain** card in your shop settings, contact support and ask for it to be enabled for your store.
+</Note>
+
+## Before you start
+
+You need:
+
+- A domain you own, and access to where its DNS records are managed (your domain registrar, or Cloudflare if your domain is there).
+- Permission to change store settings in the E-Commerce dashboard.
+
+Pick a **subdomain** for the shop, such as `shop.yourbrand.com` or `order.yourbrand.com`. Your main website can stay where it is.
+
+## Connect your domain
+
+<Steps>
+  <Step title="Open the Store domain card">
+    Click **Open Dashboard** on the E-Commerce app, then go to **Settings**. On the **Store** tab, find the **Store domain** card.
+  </Step>
+  <Step title="Enter your domain">
+    Type the address in **Your domain** — for example `shop.yourbrand.com` — and click **Connect domain**. The card changes to **Waiting for DNS** and shows a record to add.
+  </Step>
+  <Step title="Add the CNAME record">
+    Where you manage your domain's DNS, add the record shown on the card:
+
+    | Type | Name | Value |
+    |---|---|---|
+    | CNAME | `shop` (the part before your domain) | `fallback.storetalk.cc` |
+
+    Use the **Copy** buttons on the card so the values are exact.
+  </Step>
+  <Step title="Click Verify, then add the TXT records">
+    Back on the card, click **Verify**. Two **TXT** records now appear, both named `_acme-challenge.shop.yourbrand.com`. Add both where you manage your DNS. They are used to issue the security certificate for your domain.
+  </Step>
+  <Step title="Wait for Active">
+    Click **Verify** again after a minute or two. The card moves to **Issuing certificate** and then **Active**. You don't have to keep the page open — StoreTalk keeps checking on its own.
+  </Step>
+</Steps>
+
+<Warning>
+  **If your domain is on Cloudflare,** turn the proxy **off** for the CNAME record (grey cloud, "DNS only"). With the orange cloud on, the domain cannot be verified.
+</Warning>
+
+<Tip>
+  Right after the card turns **Active**, your domain may show "Site not found" for a few minutes. That is normal for a newly connected domain — give it a few minutes and try again.
+</Tip>
+
+## What the statuses mean
+
+| Status | What it means | What to do |
+|---|---|---|
+| **Waiting for DNS** | The records haven't been seen yet. | Add the records shown on the card. DNS changes can take from a few minutes up to an hour. |
+| **Issuing certificate** | Your records are correct and the security certificate is being issued. | Wait — usually a few minutes. |
+| **Active** | Your shop is live on your domain. | Click **Open store** to see it. |
+| **Problem** | Something is wrong with the records. | Read the message on the card, correct the record, then click **Verify**. |
+
+A domain that stays in **Waiting for DNS** for 14 days is removed automatically. You can connect it again at any time.
+
+## What changes once it is active
+
+- **Links in WhatsApp** — Open Shop, cart reminders, the **Manage order** button and replacement links all use your domain. Links are kept short, for example `https://shop.yourbrand.com/go/Ab3xK9pQ`.
+- **The shop itself** opens on your domain, including the cart, checkout and order page.
+- **Always secure** — your domain is served over https only. An address typed with `http://` is redirected automatically.
+- **Old links keep working** — links your customers already received on the StoreTalk address still open.
+- **Your dashboard does not move** — you and your staff keep using **Open Dashboard** and the pick page as before. Only customer-facing pages use your domain.
+
+Online payments work as before. The customer pays on the secure payment page and is brought back to their order on your domain.
+
+## Removing your domain
+
+On the **Store domain** card, click **Remove domain** and confirm. Customer links go back to the StoreTalk address straight away. You can then delete the CNAME and TXT records from your DNS.
+
+<Warning>
+  Links that were already sent with your domain stop working once the domain is removed. Remove a domain at a quiet time, or leave it connected until open orders are complete.
+</Warning>
+
+## Good to know
+
+- One domain per store. If you run several stores, each can have its own domain.
+- If your Own domain access is switched off by StoreTalk, the connected domain is removed.
+- You stay the owner of the domain. StoreTalk only serves your shop on it while the records point to us.
+
+## Troubleshooting
+
+**The card stays on Waiting for DNS.** Check the CNAME name and value for typos, and that there is no other record (A, AAAA or another CNAME) with the same name. On Cloudflare, make sure the proxy is off for the CNAME.
+
+**It says the domain does not point to StoreTalk.** The CNAME has not been picked up yet, or it points somewhere else. Wait a few minutes and click **Verify** again.
+
+**The card is Active but the domain shows "Site not found".** This clears on its own within a few minutes of a domain becoming active.
+
+**I don't see the Store domain card.** Own domain has not been enabled for your store yet, or your role cannot change store settings. Contact support, or ask the store owner.
+
+<CardGroup cols={2}>
+  <Card title="E-Commerce overview" icon="cart-shopping" href="/apps/e-commerce">
+    Catalogue, cart, checkout and fulfillment.
+  </Card>
+  <Card title="Delivery vs pickup" icon="truck" href="/apps/e-commerce-delivery-pickup">
+    How the two fulfillment types work.
+  </Card>
+</CardGroup>
