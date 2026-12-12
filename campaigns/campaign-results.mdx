@@ -1,42 +1,71 @@
 ---
 title: "Understanding your campaign results"
-description: "What the stats mean and how to tell if your campaign worked."
+description: "What the numbers mean, why messages fail, and how to tell if your campaign worked."
 ---
 
-After a campaign is sent, StoreTalk shows you exactly what happened to every message.
+After a campaign is sent, open it from **Campaigns** to see what happened to every message.
+
+## The results panel
+
+| Number | What it means |
+|--------|---------------|
+| **Targeted** | Everyone in the campaign: sent, failed, skipped and opted out |
+| **Sent** | WhatsApp accepted the message |
+| **Delivered** | The message arrived on the customer's phone (shown as a % of sent) |
+| **Read** | The customer opened it (shown as a % of delivered). Customers who turned off read receipts never show as read |
+| **Replied** | The customer messaged you within 72 hours of the campaign message |
+| **Failed** | WhatsApp couldn't deliver it — see "Why messages failed" below |
+
+The panel also shows the **cost** of the campaign from your wallet (with the cost per read), and **how soon people read it** — useful for picking the best time to send next time.
+
+<Note>
+  If a campaign shows **Failed** at the top, none of its messages went out. The reason is shown under the campaign name.
+</Note>
 
 ## Message status explained
 
-| Status | What it means | Good or bad? |
-|--------|--------------|--------------|
-| Queued | Message is waiting to be sent | Normal — clears within minutes |
-| Sent | Message left StoreTalk and reached WhatsApp | Good |
-| Delivered | Message arrived on the customer's phone | Good |
-| Read | Customer opened and read the message | Great! |
-| Failed | Message could not be delivered | Action needed |
+| Status | What it means |
+|--------|--------------|
+| Pending | Waiting to be sent — clears within minutes |
+| Sent | Accepted by WhatsApp, no delivery report yet |
+| Delivered | Arrived on the customer's phone |
+| Read | Customer opened it |
+| Failed | Could not be delivered — the reason is shown on the row |
+| Opted out | The contact had opted out, so they weren't messaged or charged |
+| Skipped | Left out because the number failed in an earlier campaign (see [Number health](/campaigns/number-health)) |
 
-## Delivery flow
+## Why messages failed
 
-```
-SENT ──► DELIVERED ──► READ
-  │
-  └──► FAILED  (number invalid, account banned, or customer blocked you)
-```
+StoreTalk groups failures by who can fix them:
 
-## What is a good open rate?
-
-WhatsApp campaigns typically achieve **60–80% read rates** — much higher than email. If your read rate is below 40%, review your template text or reconsider your audience targeting.
-
-## What to do about failures
-
-<Steps>
-  <Step title="Open the campaign">Navigate to the campaign and scroll to the recipient table.</Step>
-  <Step title="Filter by Failed">Use the status filter to show only failed messages.</Step>
-  <Step title="Check the numbers">Are they valid Indian mobile numbers (+91 followed by 10 digits)?</Step>
-  <Step title="Clean your list">Remove invalid numbers from your contacts to keep the list clean.</Step>
-  <Step title="Contact support if needed">If many numbers failed at once, contact StoreTalk support — it may be a delivery issue on our end.</Step>
-</Steps>
+| Group | What it means | What to do |
+|-------|---------------|------------|
+| **Not on WhatsApp** | The number can't receive WhatsApp messages | Opt it out in [Number health](/campaigns/number-health) |
+| **Stopped your marketing messages** | The person turned off marketing messages from you | Opt it out — messaging them again hurts your number's quality |
+| **Held back by Meta** | Meta limits how many marketing messages one person gets | Nothing wrong with the number — retry after 24 hours |
+| **Campaign or template problem** | Usually a template variable with no value | Fix the campaign, then use **Retry all failed** |
+| **Wallet ran out** | Your wallet ran out during the send | Top up, then use **Retry all failed** |
 
 <Tip>
-  A "Read" does not mean the customer replied. If you want responses, end your template message with a clear call to action — for example: "Reply YES to confirm your order."
+  StoreTalk checks your template variables before sending. If a variable such as `{{1}}` isn't filled in, the campaign won't send until you choose what goes in it — so a whole campaign can't fail because of one missing field.
+</Tip>
+
+## Campaign insights — all campaigns over time
+
+Go to **Campaigns → Insights** to see every campaign sent in a period:
+
+- Pick **Last 7 days**, **Last 30 days**, **Last 90 days**, **This month**, or **Custom** dates.
+- The tiles show totals for the period: campaigns, sent, delivered, read, replied, failed and cost.
+- **Messages sent per day** shows when you sent — hover a day to see delivered, read and failed.
+- **How soon people read** and **Why messages failed** cover all campaigns in the period.
+- The table lists each campaign with its results. Click a name to open it.
+
+Days are shown in your own time zone.
+
+## What is a good read rate?
+
+WhatsApp campaigns typically reach **60–80% read rates** — much higher than email. If yours is below 40%, review your template text, the time you send, or who you're sending to.
+
+<Tip>
+  A "Read" does not mean the customer replied. If you want responses, end your template with a clear call to action — for example: "Reply YES to confirm your order." The **Replied** number tells you how many did.
 </Tip>

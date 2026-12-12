@@ -101,7 +101,8 @@
       "group": "Campaigns",
       "pages": [
         "campaigns/campaigns-intro",
-        "campaigns/campaign-results"
+        "campaigns/campaign-results",
+        "campaigns/number-health"
       ]
     },
     {
