@@ -17,6 +17,10 @@
   },
   "topbarLinks": [
     {
+      "name": "What's new",
+      "url": "/changelog"
+    },
+    {
       "name": "Open StoreTalk",
       "url": "https://app.storetalk.app"
     }
@@ -51,7 +55,8 @@
     {
       "group": "Welcome",
       "pages": [
-        "introduction"
+        "introduction",
+        "changelog"
       ]
     },
     {
