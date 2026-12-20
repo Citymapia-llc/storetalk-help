@@ -64,6 +64,61 @@ description: "One-line summary shown in search results."
 2. Add MDX files inside it
 3. Add a new `{ "group": "...", "pages": [...] }` entry in `mint.json`
 
+## How to add a "What's new" entry
+
+The public change log is `changelog.mdx` (help.storetalk.app/changelog). Store owners, the
+sales and support team and QA all read it, so it has to be easy for a non-technical person.
+
+**When:** one entry for each production release (a merge to `master` in Core or Apps). If Core
+and Apps go out on the same day, write one entry for both. Add it in the same week, while the
+release PR is fresh. Nothing goes in before it is live in production.
+
+**Where:** add a new `<Update>` block at the **top** of `changelog.mdx`, above the last one.
+Leave only blank lines between `<Update>` blocks.
+
+```mdx
+<Update label="December 21, 2026" description="Order chat, refunds and WhatsApp alerts" tags={["Online Store", "Restaurant"]}>
+
+## Online Store
+
+- **Chat with your customer about an order.** Open an order and tap **Chat**.
+
+## Restaurant
+
+- Staff now get a notification for each new order.
+
+</Update>
+```
+
+- `label` is the release date in India time, written as `Month D, YYYY`. Keep this exact
+  format and keep each label unique: the page groups entries by month only when every label
+  is a date, and the label is also the link to that entry.
+- `description` is a short title: the two or three biggest things, in plain words.
+- `tags` are the products touched. Use the same names every time so the filter works:
+  `Online Store`, `Restaurant`, `BookingPro`, `Campaigns`, `Inbox and dashboard`,
+  `WhatsApp setup`, `Billing`, `Business app`.
+- Inside, use one `##` heading per product, in that same order.
+
+**How to write each line**
+
+- Say what the reader can now do, and where to find it: **Settings → Payments**, the order
+  page, **Campaigns → Insights**. Use the exact words shown on the screen, in bold.
+- Plain, short sentences. Many store staff are older or read English as a second language.
+- No PR numbers, QA numbers, code words or internal names (API, SDK, webhook, migration,
+  Redis, tenant, WABA). Say "store", "your number", "notification".
+- Link to the help article when there is one. If a feature has to be switched on by the
+  StoreTalk team, say so.
+- Group small fixes into one line ("Many smaller fixes to…"). Leave out anything only the
+  StoreTalk team sees: admin pages, monitoring, security internals, developer changes.
+- Do not list something you are not sure is live. Check the release PR, and for features
+  that need a switch or a setting, check production.
+
+**Source:** the release PR (`stage → master`) in `Gm.WhatsAppManager` and `StoreTalk.Apps`
+and the PRs it lists. `gh pr view <number>` in each repo.
+
+**Before you open the PR:** check that every link in the entry opens a real page, and that
+the top of the page still starts with the newest date.
+
 ## Logos and favicon
 
 Logos are hosted on Cloudflare R2 at `media.storetalk.app/help/` — do NOT edit via
