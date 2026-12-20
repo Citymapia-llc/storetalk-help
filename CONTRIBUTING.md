@@ -77,15 +77,15 @@ release PR is fresh. Nothing goes in before it is live in production.
 Leave only blank lines between `<Update>` blocks.
 
 ```mdx
-<Update label="December 21, 2026" description="Order chat, refunds and WhatsApp alerts" tags={["Online Store", "Restaurant"]}>
+<Update label="December 21, 2026" description="Order chat, refunds and WhatsApp alerts" tags={["Online Store", "Campaigns"]}>
 
 ## Online Store
 
 - **Chat with your customer about an order.** Open an order and tap **Chat**.
 
-## Restaurant
+## Campaigns
 
-- Staff now get a notification for each new order.
+- **Number health.** **Campaigns → Number health** lists numbers that keep failing.
 
 </Update>
 ```
@@ -99,6 +99,14 @@ Leave only blank lines between `<Update>` blocks.
   `WhatsApp setup`, `Billing`, `Business app`.
 - Inside, use one `##` heading per product, in that same order.
 
+**Only what stores can use today**
+
+- Include a feature only when it is confirmed working for stores in production.
+- No setup conditions, admin switches or "not yet verified" notes on the page. Those are
+  developer-level messages and do not belong on a page store owners read.
+- If a feature depends on a switch, a setting the StoreTalk team has to make, or a check that
+  has not been done, leave it out until it is confirmed. If in doubt, leave it out.
+
 **How to write each line**
 
 - Say what the reader can now do, and where to find it: **Settings → Payments**, the order
@@ -106,12 +114,9 @@ Leave only blank lines between `<Update>` blocks.
 - Plain, short sentences. Many store staff are older or read English as a second language.
 - No PR numbers, QA numbers, code words or internal names (API, SDK, webhook, migration,
   Redis, tenant, WABA). Say "store", "your number", "notification".
-- Link to the help article when there is one. If a feature has to be switched on by the
-  StoreTalk team, say so.
+- Link to the help article when there is one.
 - Group small fixes into one line ("Many smaller fixes to…"). Leave out anything only the
   StoreTalk team sees: admin pages, monitoring, security internals, developer changes.
-- Do not list something you are not sure is live. Check the release PR, and for features
-  that need a switch or a setting, check production.
 
 **Source:** the release PR (`stage → master`) in `Gm.WhatsAppManager` and `StoreTalk.Apps`
 and the PRs it lists. `gh pr view <number>` in each repo.
