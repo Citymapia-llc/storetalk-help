@@ -63,7 +63,8 @@
       "group": "Getting Started",
       "pages": [
         "getting-started/quick-start",
-        "getting-started/connect-own-meta-app"
+        "getting-started/connect-own-meta-app",
+        "getting-started/keep-whatsapp-business-app"
       ]
     },
     {
